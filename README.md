@@ -2,6 +2,8 @@
 
 Turn a product sketch or photo into a GLB prototype with the [Cormak AI 3D Model Generator](https://app.cormak.app/3d). Test a catalog concept, review the silhouette and prepare color variants before committing to a production shoot.
 
+[Calculate a catalog batch from a live quote](https://cormak-group.gitlab.io/#budget) in the Cormak API field guide.
+
 ## Docker AI 3D Generation for a small catalog
 
 Start with one object against a plain background. For Image to 3D, choose a three-quarter view that shows the front and depth. Download the GLB, inspect the back and underside, and check scale before using it in a storefront. Hidden surfaces are inferred. Use measured CAD data for manufacturing.
