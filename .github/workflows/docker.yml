@@ -19,6 +19,12 @@ jobs:
           docker run --rm --network none toolkit generate --help
           if docker run --rm --network none toolkit account; then exit 1; fi
           docker image inspect toolkit --format '{{.Size}} {{.Config.User}}'
+      - uses: aquasecurity/trivy-action@475ab18123c21804f6ef7a5d0f5c80d7f136cc78
+        with:
+          image-ref: toolkit
+          severity: HIGH,CRITICAL
+          scanners: vuln,secret
+          exit-code: '1'
   release:
     needs: check
     if: startsWith(github.ref, 'refs/tags/v') && github.event_name == 'push'
@@ -37,3 +43,9 @@ jobs:
           docker buildx build --platform linux/amd64,linux/arm64 -t "$image:${GITHUB_REF_NAME#v}" -t "$image:latest" --push .
           docker pull "$image:latest"
           docker run --rm "$image:latest" --help
+      - uses: peter-evans/dockerhub-description@19aa72802ae6730a0c3106ae5a7927a91d2177d4
+        with:
+          username: ecab111
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+          repository: ecab111/cormak-3d
+          short-description: "Official Cormak AI 3D Model Generation toolkit for Docker. Quote credits, run jobs and download results."
