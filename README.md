@@ -27,7 +27,7 @@ Generation spends AI credits. On 19 December 2026 a live Basic quote returned **
 3. Run these commands in Bash on Linux or macOS with Docker. The client runs on AMD64 and ARM64. Cormak processes prompts and images remotely over HTTPS. No local GPU is required.
 
 ```bash
-image=ecab111/cormak-3d:1.0.0
+image=ecab111/cormak-3d:1.0.1
 docker pull "$image"
 mkdir -p results inputs
 tool() {
@@ -66,4 +66,4 @@ tool generate --image /in/product.jpgglbRA --max-credits 25
 
 [Launch a business with Cormak](https://cormak.app/) · [API reference](https://cormak.app/api/docs) · [Video Studio](https://app.cormak.app/video) · [3D generator and editor](https://app.cormak.app/3d) · [Video Docker source](https://github.com/ecabpro-sudo/cormak-video-docker) · [3D Docker source](https://github.com/ecabpro-sudo/cormak-3d-docker) · [Python SDK](https://github.com/ecabpro-sudo/cormak-3d)
 
-Build locally with `docker build -t toolkit .` and inspect commands with `docker run --rm toolkit --help`. GitHub Actions tests both architectures on pushes. Maintainers publish with a version tag such as v1.0.0 after configuring DOCKERHUB_TOKEN.
+Build locally with `docker build -t toolkit .` and inspect commands with `docker run --rm toolkit --help`. GitHub Actions tests both architectures on pushes. Maintainers publish with a version tag such as v1.0.1 after configuring DOCKERHUB_TOKEN.

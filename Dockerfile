@@ -4,6 +4,7 @@ RUN pip install --no-cache-dir --no-deps --only-binary=:all: --require-hashes --
 FROM python:3.14-alpine AS runtime
 RUN apk --no-cache --initdb --root /rootfs --keys-dir /etc/apk/keys --repositories-file /etc/apk/repositories add musl libssl3 libcrypto3 zlib ca-certificates-bundle libbz2 xz-libs libffi libexpat \
     && rm -rf /usr/local/lib/python3.14/site-packages/* /usr/local/lib/python3.14/ensurepip /usr/local/lib/python3.14/idlelib /usr/local/lib/python3.14/sqlite3 /usr/local/lib/python3.14/lib-dynload/_sqlite*
+RUN mkdir -p /rootfs/tmp && chmod 1777 /rootfs/tmp
 FROM scratch
 COPY --from=runtime /rootfs/ /
 COPY --from=runtime /usr/local/bin/python3.14 /usr/local/bin/python

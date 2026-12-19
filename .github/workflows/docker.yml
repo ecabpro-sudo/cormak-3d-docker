@@ -14,6 +14,7 @@ jobs:
           persist-credentials: false
       - run: |
           docker build -t toolkit .
+          docker run --rm --entrypoint python toolkit -c "import ssl,socket; ssl.create_default_context().wrap_socket(socket.create_connection(('api.cormak.app',443),10),server_hostname='api.cormak.app').close()"
           docker run --rm --network none -v "$PWD/test_cli.py:/tool/test_cli.py:ro" --entrypoint python toolkit -B -m unittest
           docker run --rm --read-only --network none toolkit --help
           docker run --rm --network none toolkit generate --help
