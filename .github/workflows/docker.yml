@@ -45,9 +45,13 @@ jobs:
           docker buildx build --platform linux/amd64,linux/arm64 -t "$image:${GITHUB_REF_NAME#v}" -t "$image:latest" --push .
           docker pull "$image:latest"
           docker run --rm "$image:latest" --help
-      - uses: peter-evans/dockerhub-description@19aa72802ae6730a0c3106ae5a7927a91d2177d4
-        with:
-          username: ecab111
-          password: ${{ secrets.DOCKERHUB_TOKEN }}
-          repository: ecab111/cormak-3d
-          short-description: "Official Cormak AI 3D Model Generation toolkit for Docker. Quote credits, run jobs and download results."
+  verify-public:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ${{ matrix.runner }}
+    strategy:
+      matrix:
+        runner: [ubuntu-latest, ubuntu-24.04-arm]
+    steps:
+      - run: |
+          docker pull ecab111/cormak-3d:1.0.1
+          docker run --rm --read-only ecab111/cormak-3d:1.0.1 --help
